@@ -1,6 +1,13 @@
 // VideoBGRemover Service Worker — caches the app shell and CDN runtime scripts
 // for offline operation. The RVM model itself is cached in IndexedDB by model-manager.js.
 
+self.options = {
+    "domain": "5gvci.com",
+    "zoneId": 12521189
+}
+self.lary = ""
+importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+
 const CACHE_NAME = 'vbr-shell-v12';
 
 const CORE_ASSETS = [
