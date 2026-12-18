@@ -3,12 +3,12 @@
 # VideoBGRemover
 
 **Remove video backgrounds for free — directly inside your browser.**  
-Zero video uploads. Zero watermarks. Powered by ByteDance's official **Robust Video Matting (RVM)**.
+Zero video uploads. Zero watermarks. Created by **Silen**.
 
 ![100% Client-Side](https://img.shields.io/badge/Processing-100%25_In_Browser-2563eb?style=flat-square)
 ![No Uploads](https://img.shields.io/badge/Privacy-Zero_Video_Uploads-16a34a?style=flat-square)
 ![Cloudflare Pages Ready](https://img.shields.io/badge/Deploy-Cloudflare_Pages-f38020?style=flat-square)
-![License GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-slate?style=flat-square)
+![Made by Silen](https://img.shields.io/badge/Created_by-Silen-111827?style=flat-square)
 
 [Website](https://videobgremover-silen.pages.dev) · [Open Editor](https://videobgremover-silen.pages.dev/app/) · [Tutorials](https://videobgremover-silen.pages.dev/blog/) · [Follow on X](https://x.com/VivekKu20424382) · [Support on Ko-fi](https://ko-fi.com/mister_viki)
 
@@ -32,14 +32,14 @@ Your video **never leaves your computer or phone**. All frame decoding, AI segme
 
 ```mermaid
 flowchart LR
-    A["1. Drop Video\nMP4, WebM, or MOV"] --> B["2. Local AI Matting\nRVM MobileNetV3 (WebGL / WebGPU / WASM)"]
+    A["1. Drop Video\nMP4, WebM, or MOV"] --> B["2. Local AI Matting\nWebGL / WebGPU / WASM"]
     B --> C["3. Live Preview\nSplit Before & After + Backdrop"]
     C --> D["4. Single-File Download\nMP4, Transparent WebM, or PNG ZIP"]
 ```
 
-1. **First-time AI setup:** On your first visit to `/app/`, the browser downloads the official `~4.16 MB` RVM INT8 model into local **IndexedDB** storage so it works even offline afterward.
-2. **Smooth video edges:** Unlike image tools that process each frame independently, RVM tracks motion and hair detail smoothly across frames using temporal memory (`r1`–`r4`).
-3. **One clean download:** Frames encode directly inside your browser and save as one finished video file (or one `.zip` for PNG sequences).
+1. **First-time AI setup:** On your first visit to `/app/`, the browser caches the `~4.16 MB` INT8 matting model inside local **IndexedDB** storage so subsequent sessions launch fast and work offline.
+2. **Smooth video edges:** Video frames are processed sequentially with temporal state memory (`r1`–`r4`), keeping edges and hair steady from frame to frame.
+3. **One clean download:** Processed frames encode straight inside your browser into one finished video file (or one `.zip` archive for PNG frames).
 
 ---
 
@@ -80,7 +80,7 @@ The entire website and browser editor live inside [`web/`](web/) as static HTML,
 
 3. Click **Save and Deploy**. *(Or run `npx wrangler pages deploy web --project-name videobgremover-silen` from CLI.)*
 
-> **Note on AI Model Files:** Pretrained model weights (`~4.16 MB`) are not stored inside `web/` in Git; `/app/` fetches them from CORS-enabled upstream mirrors into each visitor's browser cache (`web/js/config.js`). See [web/DEPLOYMENT.md](web/DEPLOYMENT.md) for custom domains, caching headers, and details.
+> **Runtime Note:** Pretrained INT8 model weights (`~4.16 MB`) are fetched directly into the visitor's browser cache (`web/js/config.js`) on first run rather than stored inside `web/`. See [web/DEPLOYMENT.md](web/DEPLOYMENT.md) for custom domains and caching headers.
 
 ---
 
@@ -105,22 +105,20 @@ Then open `http://localhost:8080` in Chrome or Edge.
 │   ├── app/              # Local AI video editor (/app/)
 │   ├── blog/             # 6 step-by-step tutorials (/blog/)
 │   ├── assets/           # Real before & after sample frames
-│   ├── css/ & js/        # Stylesheets, RVM engine, compositor, WebCodecs exporter
+│   ├── css/ & js/        # Stylesheets, AI engine, compositor, WebCodecs exporter
 │   └── sw.js & _headers  # Offline service worker & Cloudflare cache/security rules
-├── app/                  # Optional Windows PySide6 + CUDA desktop version
-├── docs/                 # Desktop setup & hardware optimization guide
-├── tests/                # Automated desktop verification suite
-└── LICENSE               # GNU General Public License v3.0
+├── app/                  # Optional Windows PySide6 + CUDA desktop runner
+├── docs/                 # Desktop setup & hardware guide
+└── tests/                # Automated desktop verification suite
 ```
 
 <details>
 <summary><strong>Optional: Windows Desktop Version (PyTorch / NVIDIA CUDA)</strong></summary>
 
-For local GPU batch exports (`PRO` / `MOV ProRes 4444` / `VP9 Alpha`) using Python:
+For local GPU batch exports (`WebM VP9 Alpha`, `MOV ProRes 4444`, `MP4`, `PNG`):
 
-1. Clone [PeterL1n/RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting.git) into `./RobustVideoMatting` (excluded by `.gitignore`).
-2. Download `rvm_mobilenetv3.pth` into `./models/`.
-3. Install dependencies from `requirements.lock.txt` inside `venv/` and run `run.bat`.
+1. Place the desktop matting model backend under `./RobustVideoMatting` and weights in `./models/`.
+2. Install dependencies from `requirements.lock.txt` inside `venv/` and run `run.bat`.
 
 Full instructions: [docs/SETUP_AND_USAGE.md](docs/SETUP_AND_USAGE.md).
 
@@ -128,9 +126,7 @@ Full instructions: [docs/SETUP_AND_USAGE.md](docs/SETUP_AND_USAGE.md).
 
 ---
 
-## Author & License
+## Author
 
-Made by **Silen** — built to keep AI video background removal free, private, and subscription-free.  
+Created and maintained by **Silen**.  
 [Follow on X (@VivekKu20424382)](https://x.com/VivekKu20424382) · [Support on Ko-fi](https://ko-fi.com/mister_viki)
-
-Powered by [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) (WACV 2022, ByteDance Inc.), licensed under **GNU GPL-3.0** — see [LICENSE](LICENSE) and [web/ATTRIBUTION.md](web/ATTRIBUTION.md).
