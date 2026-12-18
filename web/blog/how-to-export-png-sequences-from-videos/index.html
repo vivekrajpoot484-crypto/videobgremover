@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Export PNG Sequences from Videos — VideoBGRemover</title>
+<meta name="description" content="Export lossless transparent RGBA PNG frame sequences packaged in a single ZIP archive right in your browser for After Effects, Final Cut Pro, DaVinci Resolve, and Blender.">
+<!-- Canonical base matches web/js/site-config.js (https://videobgremover-silen.pages.dev) -->
+<link rel="canonical" href="https://videobgremover-silen.pages.dev/blog/how-to-export-png-sequences-from-videos/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VideoBGRemover">
+<meta property="og:title" content="How to Export PNG Sequences from Videos">
+<meta property="og:description" content="Generate lossless RGBA PNG image sequences with zero video compression artifacts using VideoBGRemover and JSZip.">
+<meta property="og:url" content="https://videobgremover-silen.pages.dev/blog/how-to-export-png-sequences-from-videos/">
+<meta property="og:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="432">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Export PNG Sequences from Videos">
+<meta name="twitter:description" content="Export transparent PNG sequences packaged into a single .zip file directly from your browser.">
+<meta name="twitter:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://videobgremover-silen.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://videobgremover-silen.pages.dev/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "How to Export PNG Sequences from Videos", "item": "https://videobgremover-silen.pages.dev/blog/how-to-export-png-sequences-from-videos/" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to Export PNG Sequences from Videos",
+      "description": "Export lossless transparent RGBA PNG frame sequences packaged in a single ZIP archive right in your browser for After Effects, Final Cut Pro, DaVinci Resolve, and Blender.",
+      "image": "https://videobgremover-silen.pages.dev/assets/demo-after.png",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": { "@type": "Person", "name": "Silen", "url": "https://x.com/VivekKu20424382" },
+      "publisher": { "@type": "Organization", "name": "VideoBGRemover" },
+      "mainEntityOfPage": "https://videobgremover-silen.pages.dev/blog/how-to-export-png-sequences-from-videos/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">VB</span>
+      <span class="brand-text">
+        <span class="brand-name">VideoBGRemover</span>
+        <span class="brand-sub">AI Video Matting · On-Device</span>
+      </span>
+    </a>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <div class="nav-wrap" id="primaryNav">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../">Home</a></li>
+          <li><a class="nav-link" href="../../#features">Features</a></li>
+          <li><a class="nav-link" href="../../#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="../../#examples">Examples</a></li>
+          <li><a class="nav-link" href="../" aria-current="page">Tutorials</a></li>
+          <li><a class="nav-link" href="../../#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="../../app/">Open Editor</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+  <header class="article-header">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../">Tutorials</a></li>
+          <li aria-current="page">How to Export PNG Sequences from Videos</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Export &amp; Formats</span>
+      <h1>How to Export PNG Sequences from Videos</h1>
+      <p class="article-sub">
+        When you want lossless transparent edges with zero codec macroblocking — or compatibility with Final Cut Pro, After Effects, and Blender — a numbered RGBA PNG sequence gives you complete post-production control.
+      </p>
+      <div class="article-meta-bar">
+        <span>By Silen</span>
+        <span>5 min read</span>
+        <span>Updated Dec 18, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-prose">
+      <h2>What Is a PNG Sequence (and Why Editors Use It)?</h2>
+      <p>
+        Instead of packing frames inside a compressed video codec such as H.264 or VP9, a <strong>PNG sequence</strong> saves every individual video frame as a separate lossless <code>.png</code> image with a full 8-bit red, green, blue, and alpha (RGBA) channel, sequentially numbered so editing apps reconstruct the clip at the exact original frame rate.
+      </p>
+      <p>
+        VideoBGRemover generates these frames right in your browser and packages the complete sequence into one tidy <code>.zip</code> download via <strong>JSZip</strong>. There are three major reasons motion designers and editors rely on PNG sequences:
+      </p>
+      <ul>
+        <li><strong>Universal NLE Alpha Support:</strong> Even editors that struggle with VP9 alpha WebM (such as Final Cut Pro, older Adobe Premiere builds, or mobile compositors) read RGBA PNG image sequences cleanly.</li>
+        <li><strong>Zero Lossy Compression Artifacts:</strong> Fine hair wisps and subtle semi-transparent silhouettes do not suffer from video bitrate quantization or 4:2:0 chroma subsampling along sharp matte edges.</li>
+        <li><strong>Frame-by-Frame Retouching &amp; 3D Planes:</strong> Because each frame is a standard PNG image, you can touch up an individual frame in Photoshop or map the sequence straight onto an alpha image plane inside Blender or Unreal Engine.</li>
+      </ul>
+
+      <figure class="article-figure">
+        <div class="article-figure-frame checker-bg">
+          <img src="../../assets/demo-after.png" width="768" height="432" alt="Sample lossless RGBA PNG frame over transparency checkerboard exported from VideoBGRemover">
+        </div>
+        <figcaption>
+          Example 32-bit unpremultiplied RGBA frame (<code>frame_000001.png</code>) preserving clean semi-transparent hair edges without video codec compression artifacts.
+        </figcaption>
+      </figure>
+
+      <h2>Step 1: Prepare Your Clip for PNG Sequence Export</h2>
+      <p>
+        Because lossless PNG frames store full uncompressed pixel fidelity, planning clip length and output resolution upfront keeps file sizes manageable in browser memory:
+      </p>
+      <ol>
+        <li>Open the <a href="../../app/">VideoBGRemover Editor</a> and drag in your trimmed video clip (PNG sequences work best on focused shots ranging from a few seconds up to roughly 30–60 seconds).</li>
+        <li>Set <strong>Background</strong> to <strong>Transparent</strong>. Note that you can also use PNG sequence export if you want lossless frames over another backdrop, though Transparent is the classic choice for compositing.</li>
+        <li>Choose an appropriate <strong>Output resolution</strong>. While <code>Original</code> or <code>1080p</code> is great for short motion graphics shots, picking <code>720p (max)</code> significantly shrinks ZIP archive size when exporting longer clips.</li>
+      </ol>
+
+      <h2>Step 2: Export the ZIP Archive</h2>
+      <p>
+        In the <strong>Export</strong> bar:
+      </p>
+      <ul>
+        <li>Change <strong>Format</strong> to <strong>PNG sequence (.zip, transparent)</strong>.</li>
+        <li>Note that VideoBGRemover preserves the unpremultiplied RGBA foreground directly from the compositor so dark or bright halos do not bake into semi-transparent edges.</li>
+        <li>Click <strong>Export video</strong>. VideoBGRemover processes each frame sequentially through RVM, encodes each RGBA frame as PNG, bundles them inside one ZIP archive, and triggers your browser download once finished.</li>
+      </ul>
+
+      <div class="article-callout">
+        <span class="article-callout-title">Audio Is Not Inside a PNG Sequence</span>
+        <p>
+          An image sequence contains visual frames only — it cannot carry an audio track. If your foreground subject speaks on camera, simply drop your original source video file onto an audio track below the imported PNG sequence in your editing timeline and mute or hide the original video track. Because VideoBGRemover steps at your source clip's true frame rate, lip sync lines up cleanly from frame one.
+        </p>
+      </div>
+
+      <h2>Step 3: Import the PNG Sequence Into Your Editor</h2>
+      <p>
+        Unzip the downloaded archive into its own dedicated folder (for example, <code>cutout_frames/</code>), then import it using your software's image-sequence option:
+      </p>
+      <ul>
+        <li><strong>Adobe After Effects / Premiere Pro:</strong> Choose <em>File &rarr; Import</em>, select the first frame in the folder, and make sure <strong>PNG Sequence</strong> (or <em>Image Sequence</em>) is checked before clicking Import. Confirm the interpreted frame rate matches your original video (e.g., 24, 29.97, 30, or 60 fps).</li>
+        <li><strong>DaVinci Resolve:</strong> Open the Media Storage panel, click the <code>...</code> menu in the top-right corner, confirm <strong>Frame Display Mode</strong> is set to <em>Sequence</em>, and drag the collapsed sequence clip onto your timeline above your background track.</li>
+        <li><strong>Final Cut Pro (macOS):</strong> Import the folder of PNGs into an Event, select all frames in chronological order, press <code>Option+G</code> to wrap them into a Compound Clip (or select them inside a timeline and adjust frame duration to 1 frame via <code>Control+D</code>) so transparency keys cleanly over lower layers.</li>
+        <li><strong>Blender (3D / VSE):</strong> In the Video Sequence Editor click <em>Add &rarr; Image/Sequence</em>, press <code>A</code> to select every frame, or load the PNG sequence directly onto an Image Texture shader node with Alpha connected to your Principled BSDF.</li>
+      </ul>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Import Option</th>
+              <th>Alpha &amp; Audio Handling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>After Effects / Premiere Pro</td>
+              <td>Check <strong>PNG Sequence</strong> on frame 1</td>
+              <td>Match source FPS in Interpret Footage; layer audio separately</td>
+            </tr>
+            <tr>
+              <td>DaVinci Resolve</td>
+              <td>Media Storage <code>...</code> &rarr; <strong>Sequence</strong> mode</td>
+              <td>Automatic straight RGBA alpha; place source audio on Track A1</td>
+            </tr>
+            <tr>
+              <td>Final Cut Pro (macOS)</td>
+              <td>Select PNGs &rarr; <code>Option+G</code> / <code>Control+D</code></td>
+              <td>Transparent over primary storyline; sync source audio track below</td>
+            </tr>
+            <tr>
+              <td>Blender (VSE / Shader)</td>
+              <td><em>Add &rarr; Image/Sequence</em> or Image Texture</td>
+              <td>Connect Alpha output directly to Principled BSDF Alpha</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="article-cta-box">
+        <div>
+          <h3>Export a lossless RGBA sequence today</h3>
+          <p>Package clean transparent PNG frames locally into one ZIP archive with JSZip.</p>
+        </div>
+        <a class="btn btn-primary" href="../../app/">Open Editor</a>
+      </div>
+    </article>
+
+    <aside class="article-sidebar" aria-label="Related tools and guides">
+      <div class="sidebar-box">
+        <h2>Lossless Frame Export</h2>
+        <p>Extract unpremultiplied RGBA PNG sequences packaged automatically into a .zip file in your browser.</p>
+        <a class="btn btn-primary btn-sm btn-block" href="../../app/">Open Editor</a>
+      </div>
+
+      <div class="sidebar-box">
+        <h2>Related Tutorials</h2>
+        <ul class="sidebar-links">
+          <li><a href="../how-to-create-transparent-videos/">How to Create Transparent Videos</a></li>
+          <li><a href="../mp4-vs-webm-which-video-format-to-choose/">MP4 vs WebM: Which Video Format Should You Choose?</a></li>
+          <li><a href="../how-to-create-transparent-videos-for-streaming/">How to Create Transparent Videos for Streaming</a></li>
+          <li><a href="../how-to-remove-background-from-video-for-free/">How to Remove a Background from a Video for Free</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span class="brand-text">
+            <span class="brand-name">VideoBGRemover</span>
+            <span class="brand-sub">Official Robust Video Matting · On-Device</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Free, browser-based AI video background removal tool running entirely on your device. Zero uploads, zero subscriptions, open-source GPL-3.0 software.
+        </p>
+        <span class="footer-pill">100% Free · Zero Server Video Uploads</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#how-it-works">How It Works</a></li>
+          <li><a href="../../#examples">Examples</a></li>
+          <li><a href="../../app/">Open Editor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="../">Tutorials</a></li>
+          <li><a href="../../#about">About</a></li>
+          <li><a href="../../ATTRIBUTION.md" target="_blank" rel="noopener">Attribution &amp; GPL-3.0</a></li>
+          <li><a href="../../LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Creator</h4>
+        <ul class="footer-links">
+          <li><a href="https://x.com/VivekKu20424382" target="_blank" rel="noopener noreferrer">Follow on X</a></li>
+          <li><a href="https://ko-fi.com/mister_viki" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></li>
+          <li><a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener noreferrer">Robust Video Matting</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Silen · VideoBGRemover · Powered by Robust Video Matting (GPL-3.0)</span>
+      <span>Runs locally via TensorFlow.js &amp; WebCodecs</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

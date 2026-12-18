@@ -1,0 +1,29 @@
+# Python virtual environment & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local binary assets, sample media, logs, and outputs
+models/
+input/
+output/
+logs/
+ffmpeg/
+*.log
+
+# Machine-local configuration & engineering notes
+app_settings.json
+ROOT-CAUSE-REPORT.md
+.env
+.env.*
+
+# Cloned upstream repository (keep untouched; see README.md & web/ATTRIBUTION.md)
+RobustVideoMatting/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

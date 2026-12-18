@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorials &amp; Guides — VideoBGRemover</title>
+<meta name="description" content="Practical tutorials for removing video backgrounds for free, exporting transparent VP9 WebM and PNG sequences, comparing MP4 vs WebM, and building OBS and YouTube workflows.">
+<!-- Canonical base matches web/js/site-config.js (https://videobgremover-silen.pages.dev) -->
+<link rel="canonical" href="https://videobgremover-silen.pages.dev/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VideoBGRemover">
+<meta property="og:title" content="Tutorials &amp; Guides — VideoBGRemover">
+<meta property="og:description" content="Learn how to remove video backgrounds locally in your browser, export transparent VP9 WebM or PNG sequences, and choose the right format for YouTube and streaming.">
+<meta property="og:url" content="https://videobgremover-silen.pages.dev/blog/">
+<meta property="og:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="432">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tutorials &amp; Guides — VideoBGRemover">
+<meta name="twitter:description" content="Free guides on browser-based AI video background removal, transparent WebM exports, MP4 vs WebM, and PNG sequences.">
+<meta name="twitter:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://videobgremover-silen.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tutorials",
+          "item": "https://videobgremover-silen.pages.dev/blog/"
+        }
+      ]
+    },
+    {
+      "@type": ["Blog", "CollectionPage"],
+      "@id": "https://videobgremover-silen.pages.dev/blog/#collection",
+      "name": "VideoBGRemover Tutorials & Guides",
+      "description": "Step-by-step workflow tutorials for AI video background removal, transparent WebM exports, MP4 vs WebM, YouTube production, OBS streaming overlays, and PNG sequences.",
+      "url": "https://videobgremover-silen.pages.dev/blog/",
+      "author": {
+        "@type": "Person",
+        "name": "Silen",
+        "url": "https://x.com/VivekKu20424382"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Remove a Background from a Video for Free",
+          "url": "https://videobgremover-silen.pages.dev/blog/how-to-remove-background-from-video-for-free/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Create Transparent Videos",
+          "url": "https://videobgremover-silen.pages.dev/blog/how-to-create-transparent-videos/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "MP4 vs WebM: Which Video Format Should You Choose?",
+          "url": "https://videobgremover-silen.pages.dev/blog/mp4-vs-webm-which-video-format-to-choose/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Remove Video Backgrounds for YouTube",
+          "url": "https://videobgremover-silen.pages.dev/blog/how-to-remove-video-backgrounds-for-youtube/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Create Transparent Videos for Streaming",
+          "url": "https://videobgremover-silen.pages.dev/blog/how-to-create-transparent-videos-for-streaming/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Export PNG Sequences from Videos",
+          "url": "https://videobgremover-silen.pages.dev/blog/how-to-export-png-sequences-from-videos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">VB</span>
+      <span class="brand-text">
+        <span class="brand-name">VideoBGRemover</span>
+        <span class="brand-sub">AI Video Matting · On-Device</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="primaryNav"
+      aria-label="Toggle navigation menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <div class="nav-wrap" id="primaryNav">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../">Home</a></li>
+          <li><a class="nav-link" href="../#features">Features</a></li>
+          <li><a class="nav-link" href="../#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="../#examples">Examples</a></li>
+          <li><a class="nav-link" href="./" aria-current="page">Tutorials</a></li>
+          <li><a class="nav-link" href="../#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="../app/">Open Editor</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="../">Home</a></li>
+          <li aria-current="page">Tutorials</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Production Guides &amp; Documentation</span>
+      <h1>Video Background Removal Tutorials</h1>
+      <p>
+        Practical guides for creating transparent videos, tuning downsample ratios for clean hair edges, choosing between MP4, VP9 WebM, and PNG sequences, and shipping clips for YouTube and OBS Studio.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="blog-featured-banner" aria-label="Featured getting started guide">
+        <div>
+          <span class="eyebrow">Featured Guide · 5 Min Read</span>
+          <h2 class="section-title">How to Remove a Background from a Video for Free</h2>
+          <p class="section-lead">
+            Learn how VideoBGRemover runs Robust Video Matting locally in your browser with zero uploads, one-time ~4.2 MB model caching, and direct export to MP4, transparent WebM, or PNG ZIP.
+          </p>
+          <div class="banner-actions">
+            <a class="btn btn-primary" href="how-to-remove-background-from-video-for-free/">Read Full Tutorial</a>
+            <a class="btn btn-secondary" href="../app/">Open Editor</a>
+          </div>
+        </div>
+        <div class="blog-banner-visual checker-bg">
+          <img
+            src="../assets/demo-after.png"
+            width="768"
+            height="432"
+            alt="Transparent RGBA foreground matte extracted from sample_human.mp4 by VideoBGRemover"
+          >
+        </div>
+      </article>
+
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Filter tutorials by topic">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Tutorials (6)</button>
+          <button type="button" class="filter-btn" data-filter="getting-started" aria-pressed="false">Getting Started</button>
+          <button type="button" class="filter-btn" data-filter="export-formats" aria-pressed="false">Export &amp; Formats</button>
+          <button type="button" class="filter-btn" data-filter="creator-workflows" aria-pressed="false">Creator Workflows</button>
+        </div>
+        <span class="demo-readout" id="filterCount">Showing 6 tutorials</span>
+      </div>
+
+      <div class="tutorials-grid">
+        <article class="tutorial-card" data-category="getting-started">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Getting Started</span>
+            <span>5 min read</span>
+          </div>
+          <h3><a href="how-to-remove-background-from-video-for-free/">How to Remove a Background from a Video for Free</a></h3>
+          <p>
+            Complete walkthrough from caching the official ~4.2 MB RVM model in IndexedDB to picking resolution, downsample presets, and exporting locally with audio preserved.
+          </p>
+          <a class="tutorial-link" href="how-to-remove-background-from-video-for-free/">Read tutorial &rarr;</a>
+        </article>
+
+        <article class="tutorial-card" data-category="export-formats">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Export &amp; Formats</span>
+            <span>6 min read</span>
+          </div>
+          <h3><a href="how-to-create-transparent-videos/">How to Create Transparent Videos</a></h3>
+          <p>
+            Why alpha matting preserves fine hair and motion edges far better than green screens, and how to export true alpha channels with VP9 WebM or PNG sequences.
+          </p>
+          <a class="tutorial-link" href="how-to-create-transparent-videos/">Read tutorial &rarr;</a>
+        </article>
+
+        <article class="tutorial-card" data-category="export-formats">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Export &amp; Formats</span>
+            <span>6 min read</span>
+          </div>
+          <h3><a href="mp4-vs-webm-which-video-format-to-choose/">MP4 vs WebM: Which Video Format Should You Choose?</a></h3>
+          <p>
+            Compare H.264 + AAC MP4 composited exports against dual-stream VP9 Alpha + Opus WebM across editing tools, mobile devices, browsers, and streaming setups.
+          </p>
+          <a class="tutorial-link" href="mp4-vs-webm-which-video-format-to-choose/">Read tutorial &rarr;</a>
+        </article>
+
+        <article class="tutorial-card" data-category="creator-workflows">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Creator Workflows</span>
+            <span>6 min read</span>
+          </div>
+          <h3><a href="how-to-remove-video-backgrounds-for-youtube/">How to Remove Video Backgrounds for YouTube</a></h3>
+          <p>
+            Create crisp talking-head overlays, blurred studio backgrounds, and clean presenter cutouts for YouTube tutorials without buying physical lighting rigs or green screens.
+          </p>
+          <a class="tutorial-link" href="how-to-remove-video-backgrounds-for-youtube/">Read tutorial &rarr;</a>
+        </article>
+
+        <article class="tutorial-card" data-category="creator-workflows">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Creator Workflows</span>
+            <span>6 min read</span>
+          </div>
+          <h3><a href="how-to-create-transparent-videos-for-streaming/">How to Create Transparent Videos for Streaming</a></h3>
+          <p>
+            Export transparent VP9 WebM clips with Opus audio and load them cleanly into OBS Studio Media Sources or web overlays for Twitch and YouTube Live.
+          </p>
+          <a class="tutorial-link" href="how-to-create-transparent-videos-for-streaming/">Read tutorial &rarr;</a>
+        </article>
+
+        <article class="tutorial-card" data-category="export-formats">
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Export &amp; Formats</span>
+            <span>5 min read</span>
+          </div>
+          <h3><a href="how-to-export-png-sequences-from-videos/">How to Export PNG Sequences from Videos</a></h3>
+          <p>
+            When and how to export lossless RGBA PNG frame archives via JSZip for frame-accurate compositing in After Effects, Final Cut Pro, DaVinci Resolve, and Blender.
+          </p>
+          <a class="tutorial-link" href="how-to-export-png-sequences-from-videos/">Read tutorial &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span class="brand-text">
+            <span class="brand-name">VideoBGRemover</span>
+            <span class="brand-sub">Official Robust Video Matting · On-Device</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Free, browser-based AI video background removal tool running entirely on your device. Zero uploads, zero subscriptions, open-source GPL-3.0 software.
+        </p>
+        <span class="footer-pill">100% Free · Zero Server Video Uploads</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#how-it-works">How It Works</a></li>
+          <li><a href="../#examples">Examples</a></li>
+          <li><a href="../app/">Open Editor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="./">Tutorials</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../ATTRIBUTION.md" target="_blank" rel="noopener">Attribution &amp; GPL-3.0</a></li>
+          <li><a href="../LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Creator</h4>
+        <ul class="footer-links">
+          <li><a href="https://x.com/VivekKu20424382" target="_blank" rel="noopener noreferrer">Follow on X</a></li>
+          <li><a href="https://ko-fi.com/mister_viki" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></li>
+          <li><a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener noreferrer">Robust Video Matting</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Silen · VideoBGRemover · Powered by Robust Video Matting (GPL-3.0)</span>
+      <span>Runs locally via TensorFlow.js &amp; WebCodecs</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

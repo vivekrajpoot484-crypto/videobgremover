@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoBGRemover — Free AI Video Background Remover in Your Browser</title>
+<meta name="description" content="Remove video backgrounds for free directly in your browser using Robust Video Matting (RVM). Export MP4 with audio, transparent VP9 WebM, or lossless PNG sequences with zero uploads.">
+<!-- Canonical base matches web/js/site-config.js (https://videobgremover-silen.pages.dev) -->
+<link rel="canonical" href="https://videobgremover-silen.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VideoBGRemover">
+<meta property="og:title" content="VideoBGRemover — Free AI Video Background Remover in Your Browser">
+<meta property="og:description" content="Remove backgrounds from videos with temporal AI video segmentation. Export H.264 MP4, transparent VP9 WebM, or PNG sequences completely free and locally.">
+<meta property="og:url" content="https://videobgremover-silen.pages.dev/">
+<meta property="og:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="432">
+<meta property="og:image:alt" content="Genuine foreground matte extracted from sample video by VideoBGRemover using Robust Video Matting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VideoBGRemover — Free AI Video Background Remover in Your Browser">
+<meta name="twitter:description" content="Free, browser-based AI video background removal powered by Robust Video Matting. Zero video uploads.">
+<meta name="twitter:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://videobgremover-silen.pages.dev/#creator",
+      "name": "Silen",
+      "url": "https://x.com/VivekKu20424382",
+      "sameAs": [
+        "https://x.com/VivekKu20424382",
+        "https://ko-fi.com/mister_viki"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://videobgremover-silen.pages.dev/#software",
+      "name": "VideoBGRemover",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web Browser (WebGL, WebGPU, WebAssembly)",
+      "url": "https://videobgremover-silen.pages.dev/",
+      "installUrl": "https://videobgremover-silen.pages.dev/app/",
+      "description": "Free, browser-based AI video background removal tool powered by Robust Video Matting (RVM) MobileNetV3 with local WebCodecs MP4, transparent VP9 WebM, and PNG sequence export.",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "creator": {
+        "@id": "https://videobgremover-silen.pages.dev/#creator"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">VB</span>
+      <span class="brand-text">
+        <span class="brand-name">VideoBGRemover</span>
+        <span class="brand-sub">AI Video Matting · On-Device</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="primaryNav"
+      aria-label="Toggle navigation menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <div class="nav-wrap" id="primaryNav">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#top" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="#examples">Examples</a></li>
+          <li><a class="nav-link" href="blog/">Tutorials</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="app/">Open Editor</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="heroHeading">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Browser-Native RVM MobileNetV3 · 100% Free</span>
+        </div>
+        <h1 class="hero-title" id="heroHeading">Remove Video Backgrounds. Create Without Limits.</h1>
+        <p class="hero-copy">
+          Remove backgrounds from videos with AI-powered video segmentation. Create clean videos, transparent backgrounds, and professional-looking content — completely free.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="app/">Start Removing Backgrounds</a>
+          <a class="btn btn-secondary btn-lg" href="#how-it-works">See How It Works</a>
+        </div>
+        <div class="hero-specs" aria-label="Technical specifications">
+          <div class="spec-item">
+            <span class="spec-k">AI Engine</span>
+            <span class="spec-v">RVM MobileNetV3</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">Privacy</span>
+            <span class="spec-v">Zero Uploads</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">Exports</span>
+            <span class="spec-v">MP4 · WebM · PNG</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-monitor" aria-label="Live product sample demonstration">
+        <div class="monitor-bar">
+          <span class="monitor-title">Sample Frame · 768×432 · RVM Matte</span>
+          <div class="monitor-tabs" role="group" aria-label="Hero preview display mode">
+            <button type="button" class="monitor-tab" data-hero-tab="split" aria-pressed="true">Split View</button>
+            <button type="button" class="monitor-tab" data-hero-tab="matte" aria-pressed="false">Alpha Matte</button>
+            <button type="button" class="monitor-tab" data-hero-tab="original" aria-pressed="false">Original</button>
+          </div>
+        </div>
+        <div class="monitor-viewport checker-bg" id="heroViewport" data-hero-mode="split">
+          <div class="monitor-layer">
+            <img
+              src="assets/demo-after.png"
+              width="768"
+              height="432"
+              alt="Genuine transparent RGBA foreground matte extracted from sample_human.mp4 by VideoBGRemover"
+            >
+          </div>
+          <div class="monitor-before-clip">
+            <img
+              src="assets/demo-before.jpg"
+              width="768"
+              height="432"
+              alt="Original source frame from sample_human.mp4 before background removal"
+            >
+          </div>
+          <div class="monitor-divider" aria-hidden="true"></div>
+          <span class="monitor-badge left" aria-hidden="true">BEFORE</span>
+          <span class="monitor-badge right" aria-hidden="true">AFTER · ALPHA</span>
+        </div>
+        <div class="monitor-foot">
+          <div class="tag-row">
+            <span class="studio-tag studio-tag-accent">WebCodecs MP4 &amp; VP9 Alpha</span>
+            <span class="studio-tag">Audio Preserved</span>
+            <span class="studio-tag">No Uploads</span>
+          </div>
+          <a class="monitor-caption" href="#examples">Interactive workbench &darr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Introduction -->
+  <section class="section section-elevated" id="overview" aria-labelledby="overviewHeading">
+    <div class="container intro-grid">
+      <div class="intro-prose">
+        <span class="eyebrow">Temporal AI Segmentation</span>
+        <h2 class="section-title" id="overviewHeading">Built for Real Video Sequences, Not Frame-by-Frame Guesswork</h2>
+        <p>
+          VideoBGRemover is a free, browser-based AI video background remover powered by the official <strong>Robust Video Matting (RVM)</strong> MobileNetV3 model. Unlike image cutout tools that treat every frame as an isolated photo, RVM runs sequentially across your footage while preserving four recurrent memory states between frames.
+        </p>
+        <p>
+          That temporal memory tracks fine hair edges, shoulder movement, and natural motion blur smoothly across time without distracting frame-to-frame flicker. Every video frame is decoded, segmented, composited, and encoded directly inside your own browser via WebGL, WebGPU, or WebAssembly — meaning no waiting in cloud queues, no watermarks, and zero video uploads.
+        </p>
+        <div class="audience-tags" aria-label="Built for creators and teams">
+          <span class="audience-chip">Content Creators</span>
+          <span class="audience-chip">Video Editors</span>
+          <span class="audience-chip">Streamers</span>
+          <span class="audience-chip">Motion Designers</span>
+          <span class="audience-chip">Small Businesses</span>
+          <span class="audience-chip">Web Developers</span>
+        </div>
+      </div>
+
+      <aside class="arch-panel" aria-label="On-device RVM processing architecture">
+        <div class="arch-panel-head">
+          <span>RVM Execution Pipeline</span>
+          <span>Local Browser Runtime</span>
+        </div>
+        <div class="pipeline-list">
+          <div class="pipeline-node">
+            <span class="pipeline-idx">01</span>
+            <div>
+              <strong>Sequential Frame Decode</strong>
+              <span>Reads source frames one by one from MP4, WebM, or MOV without loading entire clips into RAM.</span>
+            </div>
+          </div>
+          <div class="pipeline-node">
+            <span class="pipeline-idx">02</span>
+            <div>
+              <strong>Recurrent Temporal Memory (r1–r4)</strong>
+              <span>Carries ConvGRU hidden states forward across frames for clean hair detail and steady edge alpha.</span>
+            </div>
+          </div>
+          <div class="pipeline-node">
+            <span class="pipeline-idx">03</span>
+            <div>
+              <strong>Live GPU Compositor</strong>
+              <span>Blends extracted foreground and alpha onto transparent, solid color, blur, custom image, or video backdrops.</span>
+            </div>
+          </div>
+          <div class="pipeline-node">
+            <span class="pipeline-idx">04</span>
+            <div>
+              <strong>WebCodecs &amp; ZIP Packaging</strong>
+              <span>Encodes H.264 MP4, dual-stream VP9 Alpha WebM, or lossless RGBA PNG frames with original audio intact.</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 6 Verified Capabilities -->
+  <section class="section" id="features" aria-labelledby="featuresHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Verified Capabilities</span>
+          <h2 class="section-title" id="featuresHeading">Six Studio-Grade Tools Built Straight Into the Browser</h2>
+        </div>
+        <p class="section-lead">
+          Every capability below runs locally on your machine using standard browser APIs and the official RVM TensorFlow.js runtime.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3z"/>
+              </svg>
+            </div>
+            <span class="feature-num">01</span>
+          </div>
+          <h3>AI Video Background Removal</h3>
+          <p>
+            Powered by official Robust Video Matting (MobileNetV3 INT8) with sequential temporal continuity across frames. Runs on WebGL, WebGPU, or WebAssembly directly on your hardware.
+          </p>
+          <span class="feature-meta">WebGL · WebGPU · WASM SIMD</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="14" height="12"/>
+                <path d="M7 20h14V8"/>
+              </svg>
+            </div>
+            <span class="feature-num">02</span>
+          </div>
+          <h3>Transparent WebM Export</h3>
+          <p>
+            Generates true alpha-channel WebM files using dual-stream VP9 encoding with EBML <code>AlphaMode=1</code>, ready to drop straight into OBS Studio, browser overlays, and modern video timelines.
+          </p>
+          <span class="feature-meta">VP9 + AlphaMode=1 · Dual Stream</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14"/>
+                <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <span class="feature-num">03</span>
+          </div>
+          <h3>MP4 Video Export</h3>
+          <p>
+            Exports universal H.264 MP4 videos composited cleanly onto a solid color, custom image, custom looping video, background blur, or clean black backdrop for instant sharing anywhere.
+          </p>
+          <span class="feature-meta">H.264 WebCodecs · mp4-muxer</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 10v4h4l5 4V6L8 10H4z"/>
+                <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+              </svg>
+            </div>
+            <span class="feature-num">04</span>
+          </div>
+          <h3>Audio Preservation</h3>
+          <p>
+            Detects and preserves your video's original audio track automatically when present, encoding crisp AAC audio inside MP4 exports and Opus audio inside transparent WebM exports.
+          </p>
+          <span class="feature-meta">AAC for MP4 · Opus for WebM</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16"/>
+                <path d="M4 15l4-4 4 4 3-3 5 5"/>
+              </svg>
+            </div>
+            <span class="feature-num">05</span>
+          </div>
+          <h3>PNG Sequence Export</h3>
+          <p>
+            Need frame-by-frame lossless transparency for After Effects, Final Cut Pro, or Blender? Export unpremultiplied RGBA PNG frames automatically packaged into a single <code>.zip</code> archive via JSZip.
+          </p>
+          <span class="feature-meta">Lossless RGBA · .zip Archive</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="20" height="14"/>
+                <path d="M8 21h8M12 18v3"/>
+              </svg>
+            </div>
+            <span class="feature-num">06</span>
+          </div>
+          <h3>Browser-Based Interface</h3>
+          <p>
+            No desktop installer, account sign-up, or GPU subscription required. Download the official ~4.2 MB RVM weights once into IndexedDB and keep working smoothly — even offline.
+          </p>
+          <span class="feature-meta">IndexedDB ~4.2 MB · Offline Ready</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After Demonstration -->
+  <section class="section section-elevated" id="examples" aria-labelledby="examplesHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Interactive Sample Workbench</span>
+          <h2 class="section-title" id="examplesHeading">Inspect Real RVM Alpha Edges Across Backdrops</h2>
+        </div>
+        <p class="section-lead">
+          Drag the split divider or switch preview backgrounds below to inspect genuine RGBA transparency extracted from <code>sample_human.mp4</code> by VideoBGRemover.
+        </p>
+      </div>
+
+      <div class="demo-workbench">
+        <div class="demo-toolbar">
+          <div class="demo-bg-group" role="group" aria-label="Background preview mode">
+            <span class="demo-bg-label">Backdrop</span>
+            <button type="button" class="bg-btn" data-bg-mode="checker" aria-pressed="true">
+              <span class="swatch swatch-checker" aria-hidden="true"></span>
+              Transparent Checkerboard
+            </button>
+            <button type="button" class="bg-btn" data-bg-mode="green" aria-pressed="false">
+              <span class="swatch swatch-green" aria-hidden="true"></span>
+              Solid Green
+            </button>
+            <button type="button" class="bg-btn" data-bg-mode="slate" aria-pressed="false">
+              <span class="swatch swatch-slate" aria-hidden="true"></span>
+              Studio Slate
+            </button>
+            <button type="button" class="bg-btn" data-bg-mode="blur" aria-pressed="false">
+              <span class="swatch swatch-blur" aria-hidden="true"></span>
+              Soft Blur
+            </button>
+          </div>
+          <div class="demo-readout">
+            Split: <span id="baSplitReadout">50%</span> · <span id="baModeLabel">Transparent RGBA · Alpha Checkerboard</span>
+          </div>
+        </div>
+
+        <div class="ba-stage" id="baStage" style="--split: 50%;">
+          <div class="ba-after-layer">
+            <div class="ba-bg-layer bg-checker" id="baBgLayer">
+              <img
+                class="ba-bg-blur-img"
+                src="assets/demo-before.jpg"
+                width="768"
+                height="432"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              >
+            </div>
+            <img
+              class="ba-fg-img"
+              src="assets/demo-after.png"
+              width="768"
+              height="432"
+              alt="Genuine transparent RGBA foreground extracted from sample_human.mp4 by VideoBGRemover's RVM MobileNetV3 model"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="ba-before-layer">
+            <img
+              src="assets/demo-before.jpg"
+              width="768"
+              height="432"
+              alt="Original unedited frame from sample_human.mp4 showing subject against light studio wall"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="ba-divider" aria-hidden="true">
+            <div class="ba-handle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>
+              </svg>
+            </div>
+          </div>
+
+          <span class="ba-badge ba-badge-before" aria-hidden="true">BEFORE</span>
+          <span class="ba-badge ba-badge-after" aria-hidden="true">AFTER</span>
+
+          <input
+            type="range"
+            id="baRange"
+            class="ba-range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Compare original video frame and extracted matte result"
+            aria-valuetext="50% original frame"
+          >
+        </div>
+
+        <div class="demo-caption-bar">
+          <span><strong>Genuine RVM MobileNetV3 Sample Output:</strong> Frame from <code>sample_human.mp4</code> (768×432 px) processed inside VideoBGRemover with zero post-retouching.</span>
+          <a class="btn btn-primary btn-sm" href="app/">Test With Your Own Video &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (Connected 3-Stage Signal Rail) -->
+  <section class="section" id="how-it-works" aria-labelledby="howHeading">
+    <div class="container">
+      <div class="section-head-stack">
+        <span class="eyebrow">3-Step Studio Workflow</span>
+        <h2 class="section-title" id="howHeading">From Raw Clip to Clean Matte in Three Focused Steps</h2>
+        <p class="section-lead">
+          No timeline nodes, complex rotoscoping brushes, or green screen lighting required.
+        </p>
+      </div>
+
+      <div class="workflow-shell">
+        <div class="workflow-rail">
+          <article class="workflow-stage">
+            <div class="stage-node-row" aria-hidden="true">
+              <span class="stage-badge">01</span>
+              <span class="stage-connector"></span>
+            </div>
+            <span class="stage-kicker">Step 01 · Local Ingest</span>
+            <h3>Upload your video</h3>
+            <p>
+              Drag and drop an MP4, WebM, or MOV video file into the browser editor. Your footage stays on disk and is decoded frame-by-frame locally without uploading to any server.
+            </p>
+            <div class="stage-tokens">
+              <span class="stage-token">MP4 / WebM / MOV</span>
+              <span class="stage-token">Zero Uploads</span>
+            </div>
+          </article>
+
+          <article class="workflow-stage">
+            <div class="stage-node-row" aria-hidden="true">
+              <span class="stage-badge">02</span>
+              <span class="stage-connector"></span>
+            </div>
+            <span class="stage-kicker">Step 02 · Temporal Matting</span>
+            <h3>Let the AI process and remove the background</h3>
+            <p>
+              Click Remove Background to run Robust Video Matting sequentially across frames. Pick Transparent, Solid Color, Image, Video, or Blur, plus resolution and downsample ratio.
+            </p>
+            <div class="stage-tokens">
+              <span class="stage-token">RVM r1–r4 State</span>
+              <span class="stage-token">Live Before / After</span>
+            </div>
+          </article>
+
+          <article class="workflow-stage">
+            <div class="stage-node-row" aria-hidden="true">
+              <span class="stage-badge">03</span>
+              <span class="stage-connector"></span>
+            </div>
+            <span class="stage-kicker">Step 03 · Master Output</span>
+            <h3>Export your finished video</h3>
+            <p>
+              Download a ready-to-publish H.264 MP4, a transparent VP9 WebM overlay for streaming and compositing, or a lossless RGBA PNG sequence ZIP — keeping original FPS and audio.
+            </p>
+            <div class="stage-tokens">
+              <span class="stage-token">H.264 MP4</span>
+              <span class="stage-token">VP9 Alpha</span>
+              <span class="stage-token">PNG ZIP</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="workflow-action-bar">
+          <div>
+            <h3>Ready to remove a video background right now?</h3>
+            <p>Launch the editor immediately — no sign-up wall, no watermark, and one-time ~4.2 MB model caching.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="app/">Open VideoBGRemover Editor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases (2-Column Studio Roster with Aspect-Frame Badges) -->
+  <section class="section section-elevated" id="use-cases" aria-labelledby="useCasesHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Creator &amp; Production Workflows</span>
+          <h2 class="section-title" id="useCasesHeading">Built for Every Screen Where Clean Subject Cutouts Matter</h2>
+        </div>
+        <p class="section-lead">
+          Export the exact container, aspect ratio, and alpha mode your edit, stream, or deck expects without round-tripping through paid tools.
+        </p>
+      </div>
+
+      <div class="roster-grid">
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-16x9"></span>
+            <span class="aspect-code">16:9 HD</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>YouTube videos</h3>
+              <span class="roster-format">MP4 Blur / VP9 Alpha</span>
+            </div>
+            <p>
+              Place crisp talking-head commentary over screen recordings, B-roll, or clean studio backdrops without hanging a physical green screen behind your desk.
+            </p>
+          </div>
+        </article>
+
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-9x16"></span>
+            <span class="aspect-code">9:16 REEL</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>TikTok and Instagram Reels</h3>
+              <span class="roster-format">MP4 + AAC Audio</span>
+            </div>
+            <p>
+              Cut out messy room backgrounds and swap in brand colors, soft lens blur, or product photos before publishing straight to mobile vertical feeds.
+            </p>
+          </div>
+        </article>
+
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-16x9"></span>
+            <span class="aspect-code">1080p DEMO</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>Product demonstrations</h3>
+              <span class="roster-format">Custom Image / Video BG</span>
+            </div>
+            <p>
+              Isolate presenters or hands-on demos and composite them smoothly over slides, software walkthroughs, or clean studio backgrounds.
+            </p>
+          </div>
+        </article>
+
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-obs"></span>
+            <span class="aspect-code">OBS ALPHA</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>Gaming and streaming</h3>
+              <span class="roster-format">WebM VP9 + Opus</span>
+            </div>
+            <p>
+              Export transparent VP9 WebM overlays, stinger intros, and reaction clips with native alpha channels ready for OBS Studio, Twitch, and YouTube Live.
+            </p>
+          </div>
+        </article>
+
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-16x9"></span>
+            <span class="aspect-code">SLIDE DECK</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>Presentations</h3>
+              <span class="roster-format">Clean MP4 / Alpha WebM</span>
+            </div>
+            <p>
+              Drop clean speaker overlays or background-blurred clips into pitch decks, training modules, and product announcements in minutes.
+            </p>
+          </div>
+        </article>
+
+        <article class="roster-row">
+          <div class="aspect-badge" aria-hidden="true">
+            <span class="aspect-frame-icon aspect-frame-seq"></span>
+            <span class="aspect-code">RGBA SEQ</span>
+          </div>
+          <div>
+            <div class="roster-head">
+              <h3>Marketing content</h3>
+              <span class="roster-format">PNG Sequence .ZIP</span>
+            </div>
+            <p>
+              Generate lossless RGBA PNG frame sequences or high-contrast MP4 social spots for landing pages, ad variations, and motion graphics timelines.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutorials & Blog Preview (Asymmetric Lead + Indexed Guide Stack) -->
+  <section class="section" id="tutorials" aria-labelledby="tutorialsHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Tutorials &amp; Workflow Guides</span>
+          <h2 class="section-title" id="tutorialsHeading">Practical Guides for Clean Video Matting &amp; Exports</h2>
+        </div>
+        <a class="btn btn-secondary" href="blog/">Browse all tutorials</a>
+      </div>
+
+      <div class="tutorials-split">
+        <article class="tutorial-lead-card">
+          <div class="tutorial-lead-thumb checker-bg">
+            <img
+              src="assets/demo-after.png"
+              width="768"
+              height="432"
+              alt="Transparent RGBA cutout preview from the VideoBGRemover Getting Started tutorial"
+              loading="lazy"
+            >
+          </div>
+          <div class="tutorial-meta">
+            <span class="tutorial-cat">Featured · Getting Started</span>
+            <span>5 min read</span>
+          </div>
+          <h3><a href="blog/how-to-remove-background-from-video-for-free/">How to Remove a Background from a Video for Free</a></h3>
+          <p>
+            Complete walkthrough from caching the official ~4.2 MB RVM model locally in IndexedDB to selecting WebGL/WebGPU backends, tuning downsample ratios, inspecting Before/After edges, and exporting MP4, WebM, or PNG sequences.
+          </p>
+          <a class="btn btn-primary btn-sm" href="blog/how-to-remove-background-from-video-for-free/">Read Full Guide &rarr;</a>
+        </article>
+
+        <div class="tutorial-ledger" aria-label="Additional VideoBGRemover tutorials">
+          <a class="ledger-item" href="blog/how-to-create-transparent-videos/">
+            <span class="ledger-num">02</span>
+            <span>
+              <span class="ledger-meta"><span>Export &amp; Formats</span><span>·</span><span>6 min read</span></span>
+              <span class="ledger-title">How to Create Transparent Videos</span>
+              <span class="ledger-desc">Why alpha matting keeps fine hair edges cleanly compared to green screen chroma keying.</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="ledger-item" href="blog/mp4-vs-webm-which-video-format-to-choose/">
+            <span class="ledger-num">03</span>
+            <span>
+              <span class="ledger-meta"><span>Export &amp; Formats</span><span>·</span><span>6 min read</span></span>
+              <span class="ledger-title">MP4 vs WebM: Which Video Format Should You Choose?</span>
+              <span class="ledger-desc">Compare H.264 + AAC MP4 composited exports against dual-stream VP9 Alpha + Opus WebM.</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="ledger-item" href="blog/how-to-remove-video-backgrounds-for-youtube/">
+            <span class="ledger-num">04</span>
+            <span>
+              <span class="ledger-meta"><span>Creator Workflows</span><span>·</span><span>6 min read</span></span>
+              <span class="ledger-title">How to Remove Video Backgrounds for YouTube</span>
+              <span class="ledger-desc">Practical lighting, resolution, downsample, and audio sync tips for talking-head tutorials.</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="ledger-item" href="blog/how-to-create-transparent-videos-for-streaming/">
+            <span class="ledger-num">05</span>
+            <span>
+              <span class="ledger-meta"><span>Creator Workflows</span><span>·</span><span>6 min read</span></span>
+              <span class="ledger-title">How to Create Transparent Videos for Streaming</span>
+              <span class="ledger-desc">Build transparent alerts and floating webcam clips and load them straight into OBS Studio.</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="ledger-item" href="blog/how-to-export-png-sequences-from-videos/">
+            <span class="ledger-num">06</span>
+            <span>
+              <span class="ledger-meta"><span>Export &amp; Formats</span><span>·</span><span>5 min read</span></span>
+              <span class="ledger-title">How to Export PNG Sequences from Videos</span>
+              <span class="ledger-desc">Export lossless RGBA PNG frames packaged into one ZIP archive for After Effects, Resolve, and Blender.</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Creators Choose VideoBGRemover -->
+  <section class="section section-elevated" id="why-videobgremover" aria-labelledby="whyHeading">
+    <div class="container">
+      <div class="section-head-stack">
+        <span class="eyebrow">Why VideoBGRemover</span>
+        <h2 class="section-title" id="whyHeading">Designed Around Clarity, Ownership, and Zero Friction</h2>
+        <p class="section-lead">
+          No credits, no watermarks, and no cloud processing wait times — just dependable tools built for real production work.
+        </p>
+      </div>
+
+      <div class="why-layout">
+        <div class="values-matrix">
+          <article class="value-cell">
+            <span class="value-kicker">01 · Accessibility</span>
+            <h3>Free to use</h3>
+            <p>
+              Remove backgrounds and export finished videos at full resolution without monthly subscriptions, credit packs, or forced watermarks.
+            </p>
+          </article>
+
+          <article class="value-cell">
+            <span class="value-kicker">02 · Focused Studio UI</span>
+            <h3>No complicated editing workflow</h3>
+            <p>
+              Load your clip, pick a background mode or transparent matte, preview the live split comparison, and export in a single clean workspace.
+            </p>
+          </article>
+
+          <article class="value-cell">
+            <span class="value-kicker">03 · Production Output</span>
+            <h3>Multiple export formats</h3>
+            <p>
+              Choose H.264 MP4 for universal playback, VP9 Alpha WebM for transparent web and OBS overlays, or a lossless RGBA PNG sequence ZIP.
+            </p>
+          </article>
+
+          <article class="value-cell">
+            <span class="value-kicker">04 · Local Architecture</span>
+            <h3>Private local processing</h3>
+            <p>
+              All AI inference, frame compositing, and video encoding execute directly on your device. Your footage never touches an external server.
+            </p>
+          </article>
+        </div>
+
+        <aside class="compare-ledger" aria-label="Architecture comparison between VideoBGRemover and cloud upload tools">
+          <div class="compare-ledger-head">
+            <span>Architecture Contrast</span>
+            <span class="compare-ledger-sub">On-Device vs Cloud SaaS</span>
+          </div>
+          <div class="compare-rows">
+            <div class="compare-row">
+              <span class="compare-metric">Cost</span>
+              <div class="compare-vals">
+                <span class="compare-vbr">VideoBGRemover: 100% free, zero watermarks</span>
+                <span class="compare-other">Cloud tools: Per-minute credits or monthly subscriptions</span>
+              </div>
+            </div>
+            <div class="compare-row">
+              <span class="compare-metric">Privacy</span>
+              <div class="compare-vals">
+                <span class="compare-vbr">VideoBGRemover: Zero uploads; runs in browser</span>
+                <span class="compare-other">Cloud tools: Source footage uploaded to remote servers</span>
+              </div>
+            </div>
+            <div class="compare-row">
+              <span class="compare-metric">Temporal AI</span>
+              <div class="compare-vals">
+                <span class="compare-vbr">VideoBGRemover: Official RVM r1–r4 recurrent memory</span>
+                <span class="compare-other">Frame tools: Per-image cutouts prone to edge flicker</span>
+              </div>
+            </div>
+            <div class="compare-row">
+              <span class="compare-metric">Transparency</span>
+              <div class="compare-vals">
+                <span class="compare-vbr">VideoBGRemover: VP9 Alpha WebM &amp; PNG ZIP included</span>
+                <span class="compare-other">Cloud tools: Alpha output often locked behind pro tiers</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Creator -->
+  <section class="section" id="about" aria-labelledby="aboutHeading">
+    <div class="container about-grid">
+      <div class="about-card">
+        <span class="eyebrow">Independent Project</span>
+        <h2 id="aboutHeading">Made by Silen.</h2>
+        <p>
+          VideoBGRemover is an independent project built to make clean AI video background removal accessible directly in the browser — without expensive monthly subscriptions, upload limits, or invasive cloud processing.
+        </p>
+        <p>
+          By pairing ByteDance's open-source Robust Video Matting (RVM) architecture with modern browser capabilities like TensorFlow.js, IndexedDB model caching, and WebCodecs hardware encoding, anyone with a modern browser can extract transparent video mattes locally for free under the GPL-3.0 open-source license.
+        </p>
+        <div class="about-actions">
+          <a class="btn btn-secondary" href="https://x.com/VivekKu20424382" target="_blank" rel="noopener noreferrer">
+            Follow on X (@VivekKu20424382)
+          </a>
+          <a class="btn btn-ghost" href="ATTRIBUTION.md" target="_blank" rel="noopener">
+            Read RVM Attribution
+          </a>
+        </div>
+      </div>
+
+      <aside class="support-card" aria-label="Support VideoBGRemover on Ko-fi">
+        <div>
+          <span class="eyebrow">Support Development</span>
+          <h3>Keep VideoBGRemover Free &amp; Open</h3>
+          <p>
+            If VideoBGRemover saves you editing time or subscription fees on a project, consider supporting ongoing development and maintenance on Ko-fi.
+          </p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="https://ko-fi.com/mister_viki" target="_blank" rel="noopener noreferrer">
+            Support on Ko-fi
+          </a>
+          <p class="support-note">Optional contribution · VideoBGRemover always stays 100% free.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span class="brand-text">
+            <span class="brand-name">VideoBGRemover</span>
+            <span class="brand-sub">Official Robust Video Matting · On-Device</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Free, browser-based AI video background removal tool running entirely on your device. Zero uploads, zero subscriptions, open-source GPL-3.0 software.
+        </p>
+        <span class="footer-pill">100% Free · Zero Server Video Uploads</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="app/">Open Editor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="blog/">Tutorials</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="ATTRIBUTION.md" target="_blank" rel="noopener">Attribution &amp; GPL-3.0</a></li>
+          <li><a href="LICENSE" target="_blank" rel="noopener">LICENSE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Creator</h4>
+        <ul class="footer-links">
+          <li><a href="https://x.com/VivekKu20424382" target="_blank" rel="noopener noreferrer">Follow on X</a></li>
+          <li><a href="https://ko-fi.com/mister_viki" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></li>
+          <li><a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener noreferrer">Robust Video Matting</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Silen · VideoBGRemover · Powered by Robust Video Matting (GPL-3.0)</span>
+      <span>Runs locally via TensorFlow.js &amp; WebCodecs</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

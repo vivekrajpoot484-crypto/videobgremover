@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoBGRemover Editor — Free AI Video Background Remover</title>
+<meta name="description" content="Remove video backgrounds locally in your browser with the VideoBGRemover editor. Export H.264 MP4, transparent VP9 WebM, or PNG sequences with audio preserved.">
+<link rel="canonical" href="https://videobgremover-silen.pages.dev/app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="bar top">
+    <div class="brand">
+      <span class="mark">VB</span>
+      <div class="brand-text">
+        <span class="name">VideoBGRemover</span>
+        <span class="sub">Official Robust Video Matting · On-Device</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <a class="btn ghost" href="../" title="Return to homepage">&larr; Home</a>
+      <span class="chip" id="chipBackend">Backend: —</span>
+      <span class="chip" id="chipModel">Model: not loaded</span>
+      <button class="btn ghost" id="btnModel" title="Model manager &amp; backend"><span id="dotModel" class="dot">&#9679;</span> Model</button>
+      <button class="btn ghost" id="btnHelp">Help</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="split">
+      <section class="panel panel-source" id="panelSource">
+        <div class="panel-head">
+          <h2>Source Video</h2>
+          <button class="btn ghost small" id="btnReopen" hidden>Change video</button>
+        </div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload video">
+          <span class="dz-icon">&#8593;</span>
+          <p class="dz-title">Drag &amp; drop a video file</p>
+          <p class="dz-hint">MP4, WebM, MOV · Processed 100% locally in your browser</p>
+          <span class="btn secondary small dz-btn">Browse files</span>
+          <input type="file" id="fileInput" accept="video/*" hidden>
+        </div>
+        <div class="preview-stage" id="sourcePreviewWrap" hidden>
+          <div class="media-box">
+            <video id="sourceVideo" preload="metadata" playsinline muted></video>
+          </div>
+          <div class="video-controls">
+            <button class="btn icon-btn" id="btnSrcPlay" aria-label="Play or pause source">&#9654;</button>
+            <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Video timeline">
+            <span class="timecode" id="txtTime">0:00 / 0:00</span>
+          </div>
+          <div class="meta" id="sourceMeta"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-result">
+        <div class="panel-head">
+          <h2>Matte Result</h2>
+          <div class="compare-tools">
+            <label class="compare-switch" title="Interactive before / after split view">
+              <input type="checkbox" id="chkCompare">
+              <span class="slider"></span>
+              <span class="compare-label">Before / After</span>
+            </label>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <div class="media-box checker" id="resultPreviewWrap">
+            <div class="canvas-stage" id="resultStage" hidden>
+              <canvas id="resultCanvas"></canvas>
+              <div class="compare-divider" id="compareDivider" hidden>
+                <span class="badge-before">BEFORE</span>
+                <span class="badge-after">AFTER</span>
+              </div>
+              <input type="range" id="compareSplit" class="compare-range" min="0" max="100" value="50" hidden aria-label="Before and after split position">
+            </div>
+            <div class="empty" id="resultEmpty">Result preview appears here once processing starts</div>
+          </div>
+          <div class="meta" id="resultMeta">Checkerboard indicates transparency</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="controls">
+      <div class="row row-bg">
+        <div class="field">
+          <label for="bgType">Background</label>
+          <select id="bgType">
+            <option value="transparent">Transparent</option>
+            <option value="solid">Solid color</option>
+            <option value="image">Custom image</option>
+            <option value="video">Custom video</option>
+            <option value="blur">Background blur</option>
+            <option value="original">Original background</option>
+          </select>
+        </div>
+        <div class="field hidden" id="fieldSolid">
+          <label for="bgColor">Color</label>
+          <input type="color" id="bgColor" value="#00ff88">
+        </div>
+        <div class="field hidden" id="fieldBlur">
+          <label for="bgBlur">Blur <span id="txtBlurVal">20px</span></label>
+          <input type="range" id="bgBlur" min="4" max="40" value="20">
+        </div>
+        <div class="field hidden" id="fieldImage">
+          <label for="bgImageInput">Image file</label>
+          <input type="file" id="bgImageInput" accept="image/*">
+        </div>
+        <div class="field hidden" id="fieldVideo">
+          <label for="bgVideoInput">Video file</label>
+          <input type="file" id="bgVideoInput" accept="video/*">
+        </div>
+        <div class="field">
+          <label for="outRes">Output resolution</label>
+          <select id="outRes">
+            <option value="original">Original</option>
+            <option value="1920x1080">1080p (max)</option>
+            <option value="1280x720">720p (max)</option>
+            <option value="854x480">480p (max)</option>
+            <option value="640x360">360p (fast)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dsRatio">Downsample <span class="tip">(speed / detail)</span></label>
+          <select id="dsRatio">
+            <option value="auto">Auto (recommended)</option>
+            <option value="1">1.0 (full)</option>
+            <option value="0.5">0.5</option>
+            <option value="0.375">0.375</option>
+            <option value="0.25">0.25</option>
+            <option value="0.2">0.2</option>
+            <option value="0.125">0.125</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-actions">
+        <button class="btn primary" id="btnRemove" disabled>Remove background</button>
+        <button class="btn secondary" id="btnPause" disabled>Pause</button>
+        <button class="btn danger" id="btnCancel" disabled>Cancel</button>
+      </div>
+
+      <div class="row row-status">
+        <div class="stat stat-wide"><span class="stat-label">Status</span><span id="txtStatus" class="stat-value">Initializing...</span></div>
+        <div class="stat"><span class="stat-label">Progress</span><span id="txtProgress" class="stat-value">0%</span></div>
+        <div class="stat"><span class="stat-label">Speed</span><span id="txtFps" class="stat-value">— FPS</span></div>
+        <div class="stat"><span class="stat-label">Remaining</span><span id="txtEta" class="stat-value">—</span></div>
+      </div>
+      <progress id="progressBar" max="100" value="0"></progress>
+    </section>
+
+    <section class="export">
+      <div class="export-head">
+        <h3>Export</h3>
+        <p class="export-desc">Runs frame-by-frame on your computer. Original FPS, aspect ratio, and audio are preserved where supported.</p>
+      </div>
+      <div class="row row-export">
+        <div class="field">
+          <label for="exportFormat">Format</label>
+          <select id="exportFormat">
+            <option value="mp4">MP4 (H.264, composited)</option>
+            <option value="webm-alpha">WebM (VP9 alpha, transparent)</option>
+            <option value="png">PNG sequence (.zip, transparent)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exportAudio">Audio</label>
+          <select id="exportAudio">
+            <option value="keep">Keep original audio</option>
+            <option value="none">No audio</option>
+          </select>
+        </div>
+        <div class="field field-export-btn">
+          <label>&nbsp;</label>
+          <button class="btn primary" id="btnExport" disabled>Export video</button>
+        </div>
+      </div>
+      <div class="note" id="noteExport">Probing browser video encoding capabilities...</div>
+    </section>
+  </main>
+
+  <footer class="bar bottom">
+    <span id="txtOffline" class="offline">Status: checking...</span>
+    <div class="footer-links">
+      <a href="../">Homepage</a>
+      <a href="../blog/">Tutorials</a>
+      <button class="link-btn" id="btnLicense">Attribution &amp; GPL-3.0 License</button>
+      <a href="../ATTRIBUTION.md" target="_blank" rel="noopener">ATTRIBUTION.md</a>
+      <a href="../LICENSE" target="_blank" rel="noopener">LICENSE</a>
+      <a href="../DEPLOYMENT.md" target="_blank" rel="noopener">Cloudflare Pages</a>
+    </div>
+  </footer>
+</div>
+
+<dialog id="dlgModel">
+  <div class="dlg-content">
+    <button class="dlg-close" id="btnDlgClose" aria-label="Close">&times;</button>
+    <h3>Model Manager</h3>
+    <p>Official <strong>Robust Video Matting</strong> MobileNetV3 TensorFlow.js INT8 model (~4.2 MB), downloaded once from the official RVM repository and cached in IndexedDB.</p>
+    <div class="kv-grid">
+      <div class="kv-row"><span class="kv-label">Model cache</span><span id="mdlStatus" class="kv-val">Checking...</span></div>
+      <div class="kv-row"><span class="kv-label">Size</span><span id="mdlSize" class="kv-val">—</span></div>
+      <div class="kv-row"><span class="kv-label">Hardware</span><span id="mdlHardware" class="kv-val">Detecting...</span></div>
+    </div>
+    <div class="model-actions">
+      <button class="btn primary" id="btnMdlDownload">Download model (~4.2 MB)</button>
+      <button class="btn secondary" id="btnMdlClear" disabled>Clear cache</button>
+    </div>
+    <progress id="mdlProgress" max="100" value="0" hidden></progress>
+    <span id="mdlProgressTxt" class="small"></span>
+    <div class="field">
+      <label for="selBackend">Inference backend</label>
+      <select id="selBackend">
+        <option value="auto">Auto (recommended for hardware)</option>
+        <option value="webgl">WebGL (GPU)</option>
+        <option value="webgpu">WebGPU (modern GPU)</option>
+        <option value="wasm">WebAssembly (CPU fallback)</option>
+        <option value="cpu">JS CPU (slowest fallback)</option>
+      </select>
+    </div>
+    <p class="small">If a GPU backend is unavailable on a visitor's device, VideoBGRemover automatically falls back to WebGL or WebAssembly.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgHelp">
+  <div class="dlg-content">
+    <button class="dlg-close" id="btnHelpClose" aria-label="Close">&times;</button>
+    <h3>How to use VideoBGRemover</h3>
+    <ol>
+      <li>Open <strong>Model</strong> and download the official RVM INT8 model once (~4.2 MB). It is cached locally in your browser.</li>
+      <li>Drag &amp; drop a video file or click <strong>Browse files</strong>.</li>
+      <li>Select a background mode (Transparent, Solid color, Image, Video, Blur, or Original) and resolution.</li>
+      <li>Click <strong>Remove background</strong> to preview sequential matting with temporal memory, or click <strong>Export video</strong> directly.</li>
+      <li>After the first visit and model download, the app continues working offline.</li>
+    </ol>
+    <p class="small">Zero server uploads: your videos never leave your device.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgLicense">
+  <div class="dlg-content">
+    <button class="dlg-close" id="btnLicenseClose" aria-label="Close">&times;</button>
+    <h3>Attribution &amp; Licensing</h3>
+    <p>Powered by the official <strong>Robust Video Matting (RVM)</strong> model by Shanchuan Lin, Linjie Yang, Imran Saleemi, and Soumyadip Sengupta (WACV 2022, ByteDance Inc.).</p>
+    <p>Official repository: <a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener">github.com/PeterL1n/RobustVideoMatting</a></p>
+    <p>RVM is licensed under the <strong>GNU General Public License v3.0 (GPL-3.0)</strong>. Combined distributions incorporating RVM code are governed by GPL-3.0, with Corresponding Source and verbatim license preserved. Official model weights are downloaded from the RVM repository at runtime and cached only in the visitor's browser.</p>
+  </div>
+</dialog>
+
+<script type="module" src="../js/ui-controller.js"></script>
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

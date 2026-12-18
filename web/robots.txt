@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Production sitemap on Cloudflare Pages (see DEPLOYMENT.md).
+Sitemap: https://videobgremover-silen.pages.dev/sitemap.xml
