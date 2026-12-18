@@ -1,7 +1,7 @@
 // VideoBGRemover Service Worker — caches the app shell and CDN runtime scripts
 // for offline operation. The RVM model itself is cached in IndexedDB by model-manager.js.
 
-const CACHE_NAME = 'vbr-shell-v6';
+const CACHE_NAME = 'vbr-shell-v7';
 
 const CORE_ASSETS = [
   './',
