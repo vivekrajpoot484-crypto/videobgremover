@@ -6,20 +6,20 @@
 <title>VideoBGRemover Editor — Free AI Video Background Remover</title>
 <meta name="description" content="Remove video backgrounds locally in your browser with the VideoBGRemover editor. Export H.264 MP4, transparent VP9 WebM, or PNG sequences with audio preserved.">
 <link rel="canonical" href="https://videobgremover-silen.pages.dev/app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../css/satoshi.css">
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/donate-float.css">
 </head>
 <body>
 <div class="shell">
   <header class="bar top">
     <div class="brand">
-      <span class="mark">VB</span>
+      <span class="mark" aria-hidden="true"><img src="../assets/logo.png" alt="" width="32" height="32"></span>
       <div class="brand-text">
         <span class="name">VideoBGRemover</span>
         <span class="sub">Official Robust Video Matting · On-Device</span>
@@ -192,9 +192,7 @@
     <div class="footer-links">
       <a href="../">Homepage</a>
       <a href="../blog/">Tutorials</a>
-      <button class="link-btn" id="btnLicense">License</button>
-      <a href="../LICENSE" target="_blank" rel="noopener">LICENSE</a>
-      <a href="../DEPLOYMENT.md" target="_blank" rel="noopener">Cloudflare Pages</a>
+      <a href="mailto:vivekkumae731@gmail.com" title="Contact for help &amp; business-related talk">Contact: vivekkumae731@gmail.com</a>
     </div>
   </footer>
 </div>
@@ -241,20 +239,12 @@
       <li>After the first visit and model download, the app continues working offline.</li>
     </ol>
     <p class="small">Zero server uploads: your videos never leave your device.</p>
-  </div>
-</dialog>
-
-<dialog id="dlgLicense">
-  <div class="dlg-content">
-    <button class="dlg-close" id="btnLicenseClose" aria-label="Close">&times;</button>
-    <h3>Attribution &amp; Licensing</h3>
-    <p>Powered by the official <strong>Robust Video Matting (RVM)</strong> model by Shanchuan Lin, Linjie Yang, Imran Saleemi, and Soumyadip Sengupta (WACV 2022, ByteDance Inc.).</p>
-    <p>Official repository: <a href="https://github.com/PeterL1n/RobustVideoMatting" target="_blank" rel="noopener">github.com/PeterL1n/RobustVideoMatting</a></p>
-    <p>RVM is licensed under the <strong>GNU General Public License v3.0 (GPL-3.0)</strong>. Combined distributions incorporating RVM code are governed by GPL-3.0, with Corresponding Source and verbatim license preserved. Official model weights are downloaded from the RVM repository at runtime and cached only in the visitor's browser.</p>
+    <p class="small">Need help or want to discuss business-related talk? Email <a href="mailto:vivekkumae731@gmail.com">vivekkumae731@gmail.com</a>.</p>
   </div>
 </dialog>
 
 <script type="module" src="../js/ui-controller.js"></script>
+<script src="../js/donate-float.js" defer></script>
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('../sw.js').catch(() => {});

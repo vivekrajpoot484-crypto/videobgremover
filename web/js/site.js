@@ -97,7 +97,6 @@
 
     const sectionSpecs = [
       { id: 'top', href: '#top', mode: 'page' },
-      { id: 'overview', href: '#top', mode: 'page' },
       { id: 'features', href: '#features', mode: 'location' },
       { id: 'examples', href: '#examples', mode: 'location' },
       { id: 'how-it-works', href: '#how-it-works', mode: 'location' },

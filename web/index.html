@@ -20,11 +20,11 @@
 <meta name="twitter:title" content="VideoBGRemover — Free AI Video Background Remover in Your Browser">
 <meta name="twitter:description" content="Free, browser-based AI video background removal powered by Robust Video Matting. Zero video uploads.">
 <meta name="twitter:image" content="https://videobgremover-silen.pages.dev/assets/demo-after.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/satoshi.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/donate-float.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +33,7 @@
       "@type": "Person",
       "@id": "https://videobgremover-silen.pages.dev/#creator",
       "name": "Silen",
+      "email": "mailto:vivekkumae731@gmail.com",
       "url": "https://x.com/VivekKu20424382",
       "sameAs": [
         "https://x.com/VivekKu20424382",
@@ -68,7 +69,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">VB</span>
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" width="34" height="34"></span>
       <span class="brand-text">
         <span class="brand-name">VideoBGRemover</span>
         <span class="brand-sub">AI Video Matting · On-Device</span>
@@ -178,67 +179,6 @@
           <a class="monitor-caption" href="#examples">Interactive workbench &darr;</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Product Introduction -->
-  <section class="section section-elevated" id="overview" aria-labelledby="overviewHeading">
-    <div class="container intro-grid">
-      <div class="intro-prose">
-        <span class="eyebrow">Temporal AI Segmentation</span>
-        <h2 class="section-title" id="overviewHeading">Built for Real Video Sequences, Not Frame-by-Frame Guesswork</h2>
-        <p>
-          VideoBGRemover is a free, browser-based AI video background remover powered by the official <strong>Robust Video Matting (RVM)</strong> MobileNetV3 model. Unlike image cutout tools that treat every frame as an isolated photo, RVM runs sequentially across your footage while preserving four recurrent memory states between frames.
-        </p>
-        <p>
-          That temporal memory tracks fine hair edges, shoulder movement, and natural motion blur smoothly across time without distracting frame-to-frame flicker. Every video frame is decoded, segmented, composited, and encoded directly inside your own browser via WebGL, WebGPU, or WebAssembly — meaning no waiting in cloud queues, no watermarks, and zero video uploads.
-        </p>
-        <div class="audience-tags" aria-label="Built for creators and teams">
-          <span class="audience-chip">Content Creators</span>
-          <span class="audience-chip">Video Editors</span>
-          <span class="audience-chip">Streamers</span>
-          <span class="audience-chip">Motion Designers</span>
-          <span class="audience-chip">Small Businesses</span>
-          <span class="audience-chip">Web Developers</span>
-        </div>
-      </div>
-
-      <aside class="arch-panel" aria-label="On-device RVM processing architecture">
-        <div class="arch-panel-head">
-          <span>RVM Execution Pipeline</span>
-          <span>Local Browser Runtime</span>
-        </div>
-        <div class="pipeline-list">
-          <div class="pipeline-node">
-            <span class="pipeline-idx">01</span>
-            <div>
-              <strong>Sequential Frame Decode</strong>
-              <span>Reads source frames one by one from MP4, WebM, or MOV without loading entire clips into RAM.</span>
-            </div>
-          </div>
-          <div class="pipeline-node">
-            <span class="pipeline-idx">02</span>
-            <div>
-              <strong>Recurrent Temporal Memory (r1–r4)</strong>
-              <span>Carries ConvGRU hidden states forward across frames for clean hair detail and steady edge alpha.</span>
-            </div>
-          </div>
-          <div class="pipeline-node">
-            <span class="pipeline-idx">03</span>
-            <div>
-              <strong>Live GPU Compositor</strong>
-              <span>Blends extracted foreground and alpha onto transparent, solid color, blur, custom image, or video backdrops.</span>
-            </div>
-          </div>
-          <div class="pipeline-node">
-            <span class="pipeline-idx">04</span>
-            <div>
-              <strong>WebCodecs &amp; ZIP Packaging</strong>
-              <span>Encodes H.264 MP4, dual-stream VP9 Alpha WebM, or lossless RGBA PNG frames with original audio intact.</span>
-            </div>
-          </div>
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -834,11 +774,15 @@
           VideoBGRemover is an independent project built to make clean AI video background removal accessible directly in the browser — without expensive monthly subscriptions, upload limits, or invasive cloud processing.
         </p>
         <p>
-          By pairing ByteDance's open-source Robust Video Matting (RVM) architecture with modern browser capabilities like TensorFlow.js, IndexedDB model caching, and WebCodecs hardware encoding, anyone with a modern browser can extract transparent video mattes locally for free under the GPL-3.0 open-source license.
+          Need help or want to discuss business-related inquiries? Contact me at
+          <a href="mailto:vivekkumae731@gmail.com">vivekkumae731@gmail.com</a>.
         </p>
         <div class="about-actions">
           <a class="btn btn-secondary" href="https://x.com/VivekKu20424382" target="_blank" rel="noopener noreferrer">
             Follow on X (@VivekKu20424382)
+          </a>
+          <a class="btn btn-secondary" href="mailto:vivekkumae731@gmail.com">
+            Contact for Help &amp; Business
           </a>
         </div>
       </div>
@@ -867,7 +811,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">VB</span>
+          <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" width="34" height="34"></span>
           <span class="brand-text">
             <span class="brand-name">VideoBGRemover</span>
             <span class="brand-sub">Official Robust Video Matting · On-Device</span>
@@ -905,6 +849,13 @@
           <li><a href="https://ko-fi.com/mister_viki" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></li>
         </ul>
       </div>
+
+      <div class="footer-col footer-contact">
+        <div class="footer-contact-buttons">
+          <a class="footer-contact-link" href="mailto:vivekkumae731@gmail.com">Help &amp; Feedback</a>
+          <a class="footer-contact-link" href="mailto:vivekkumae731@gmail.com">Business Related</a>
+        </div>
+      </div>
     </div>
 
     <div class="footer-bottom">
@@ -915,5 +866,6 @@
 </footer>
 
 <script src="js/site.js" defer></script>
+<script src="js/donate-float.js" defer></script>
 </body>
 </html>

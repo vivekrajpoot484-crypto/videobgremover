@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   siteName: 'VideoBGRemover',
   siteUrl: 'https://videobgremover-silen.pages.dev',
   creatorName: 'Silen',
+  email: 'vivekkumae731@gmail.com',
   xUrl: 'https://x.com/VivekKu20424382',
   kofiUrl: 'https://ko-fi.com/mister_viki'
 };

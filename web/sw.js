@@ -1,7 +1,7 @@
 // VideoBGRemover Service Worker — caches the app shell and CDN runtime scripts
 // for offline operation. The RVM model itself is cached in IndexedDB by model-manager.js.
 
-const CACHE_NAME = 'vbr-shell-v7';
+const CACHE_NAME = 'vbr-shell-v12';
 
 const CORE_ASSETS = [
   './',
@@ -16,9 +16,12 @@ const CORE_ASSETS = [
   './blog/how-to-remove-video-backgrounds-for-youtube/',
   './blog/how-to-create-transparent-videos-for-streaming/',
   './blog/how-to-export-png-sequences-from-videos/',
+  './css/satoshi.css',
   './css/site.css',
   './css/style.css',
+  './css/donate-float.css',
   './js/site.js',
+  './js/donate-float.js',
   './js/site-config.js',
   './js/config.js',
   './js/model-manager.js',
@@ -29,6 +32,12 @@ const CORE_ASSETS = [
   './js/ui-controller.js',
   './assets/demo-before.jpg',
   './assets/demo-after.png',
+  './assets/logo.png',
+  './assets/favicon.png',
+  './fonts/Satoshi-Variable.woff2',
+  './fonts/Satoshi-Variable.woff',
+  './fonts/Satoshi-VariableItalic.woff2',
+  './fonts/Satoshi-VariableItalic.woff',
   './ATTRIBUTION.md',
   './DEPLOYMENT.md',
   './LICENSE'
@@ -42,15 +51,11 @@ const OPTIONAL_CDN_ASSETS = [
   'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-threaded-simd.wasm',
   'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu@4.22.0/dist/tf-backend-webgpu.min.js',
   'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
-  'https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap'
+  'https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js'
 ];
 
 const RUNTIME_CACHE_HOSTS = new Set([
-  'cdn.jsdelivr.net',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
+  'cdn.jsdelivr.net'
 ]);
 
 self.addEventListener('install', (event) => {

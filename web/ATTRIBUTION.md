@@ -34,4 +34,4 @@ All inference, compositing, and video encoding execute locally on the visitor's 
 - **TensorFlow.js** (`@tensorflow/tfjs`, `tfjs-backend-wasm`, `tfjs-backend-webgpu` @ 4.22.0) — Apache-2.0 License
 - **JSZip** (`3.10.1`) — MIT / GPLv3 dual-licensed
 - **mp4-muxer** (`5.1.3`) — MIT License
-- **Poppins** font — SIL Open Font License 1.1
+- **Satoshi** font — ITF Free Font License (Fontshare)

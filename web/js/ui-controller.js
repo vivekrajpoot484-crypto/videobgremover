@@ -360,8 +360,6 @@ elBtnModel.addEventListener('click', async () => {
 $('btnDlgClose').addEventListener('click', () => elDlgModel.close());
 $('btnHelp').addEventListener('click', () => $('dlgHelp').showModal());
 $('btnHelpClose').addEventListener('click', () => $('dlgHelp').close());
-$('btnLicense').addEventListener('click', () => $('dlgLicense').showModal());
-$('btnLicenseClose').addEventListener('click', () => $('dlgLicense').close());
 
 let downloadInFlight = false;
 elBtnMdlDownload.addEventListener('click', async () => {

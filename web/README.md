@@ -30,7 +30,7 @@ web/                    # Static website & local web application (Cloudflare Pag
   _headers              # Cloudflare Pages security & cache headers
   css/
     site.css            # Homepage & blog stylesheet
-    style.css           # Editor dark sharp-cornered Poppins stylesheet
+    style.css           # Editor dark sharp-cornered Satoshi stylesheet
   js/
     site-config.js      # Configurable siteUrl, creator & social metadata
     site.js             # Navigation, before/after comparison, blog filter logic
@@ -40,7 +40,7 @@ web/                    # Static website & local web application (Cloudflare Pag
     video-processor.js  # Container FPS probe + sequential seek/inference loop
     compositor.js       # Foreground/alpha compositing & live background modes
     export-manager.js   # WebCodecs MP4, VP9-Alpha WebM, PNG sequence, MediaRecorder fallback
-    ui-controller.js    # Dark sharp-cornered Poppins UI controller
+    ui-controller.js    # Dark sharp-cornered Satoshi UI controller
   LICENSE               # GPL-3.0 license
   ATTRIBUTION.md        # RVM attribution & GPL-3.0 notices
   DEPLOYMENT.md         # Cloudflare Pages & custom-domain setup
